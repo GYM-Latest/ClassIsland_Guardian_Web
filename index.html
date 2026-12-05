@@ -12,92 +12,60 @@
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
-  <!-- 图标精灵 -->
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5v5.2c0 4.3-2.9 7.6-7 9.3-4.1-1.7-7-5-7-9.3V5.5L12 3z"/><path d="M9 12l2 2 4-4"/></symbol>
     <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></symbol>
     <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2"/></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l8 4.2-8 4.2-8-4.2L12 3z"/><path d="M4 12.2l8 4.2 8-4.2"/><path d="M4 16.8l8 4.2 8-4.2"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19.5c-4.3 1.4-4.3-2.1-6-2.5m12 5v-3.4c0-1 .1-1.4-.5-2 2.3-.3 4.5-1.1 4.5-5a4 4 0 0 0-1.1-2.7 3.7 3.7 0 0 0-.1-2.7s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C6.8 4.9 5.8 5.2 5.8 5.2a3.7 3.7 0 0 0-.1 2.7A4 4 0 0 0 4.5 10.7c0 3.8 2.2 4.6 4.5 5-.4.4-.5.9-.5 1.6v3.4"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l8.5 15h-17L12 4z"/><path d="M12 10v4"/><path d="M12 17h.01"/></symbol>
     <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M6.5 6.3h.01M9 6.3h.01M11.5 6.3h.01"/></symbol>
     <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
     <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 13.5h8"/></symbol>
     <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M8 4l10 8-10 8"/></symbol>
   </svg>
 
-  <header class="nav" id="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="#top" aria-label="ClassIsland Guardian 首页">
-        <img class="brand-logo" src="assets/img/logo.svg" alt="" width="26" height="26" />
-        <span class="brand-name">ClassIsland Guardian</span>
-      </a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#features">功能</a>
-        <a href="#preview">界面</a>
-        <a href="#download">下载</a>
-        <a href="#faq">常见问题</a>
-        <a class="nav-ext" href="https://github.com/GYM-Latest/ClassIsland_Guardian" target="_blank" rel="noopener">
-          <svg class="icon"><use href="#i-github"/></svg> GitHub
-        </a>
-      </nav>
-      <a class="nav-cta" href="#download">立即下载 <span class="nav-cta-arrow">→</span></a>
-    </div>
-  </header>
-
   <main id="main">
-    <!-- ================= HERO ================= -->
     <section class="hero" id="top">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">v0.5.0 · Mihari 预览版</span>
-          <h1>ClassIsland<br /><span class="hl">Guardian</span></h1>
+          <h1>ClassIsland <span class="hl">Guardian</span></h1>
           <p class="lead">「功能强大的 ClassIsland 守护工具」</p>
           <p class="sub">
             监控进程、快照回滚、对抗劫持、预启动修复。<br />
             让 ClassIsland 在任何情况下都能稳定复现。
           </p>
 
-          <div class="hero-actions">
-            <a class="hbtn" href="https://github.com/GYM-Latest/ClassIsland_Guardian/releases/latest" target="_blank" rel="noopener">
-              <span class="hbtn-txt">
+          <nav class="hero-panel" aria-label="站点入口">
+            <a class="hero-row" href="https://github.com/GYM-Latest/ClassIsland_Guardian/releases/latest" target="_blank" rel="noopener">
+              <span class="row-txt">
                 <strong>立即下载 v0.5.0</strong>
                 <small>预览版 · Windows 10/11 64 位</small>
               </span>
-              <svg class="hbtn-arrow arrow-right" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>
+              <svg class="row-arrow arrow-right" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>
             </a>
-            <a class="hbtn" href="https://github.com/GYM-Latest/ClassIsland_Guardian" target="_blank" rel="noopener">
-              <span class="hbtn-txt">
+            <a class="hero-row" href="https://github.com/GYM-Latest/ClassIsland_Guardian" target="_blank" rel="noopener">
+              <span class="row-txt">
                 <strong>GitHub 仓库</strong>
                 <small>源码 · 问题反馈 · 更新日志</small>
               </span>
-              <svg class="hbtn-arrow arrow-up-right" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>
+              <svg class="row-arrow arrow-up-right" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>
             </a>
-            <a class="hbtn" href="#features">
-              <span class="hbtn-txt">
+            <a class="hero-row" href="#features">
+              <span class="row-txt">
                 <strong>了解更多</strong>
                 <small>看看它到底守护了什么</small>
               </span>
-              <svg class="hbtn-arrow arrow-down" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>
+              <svg class="row-arrow arrow-down" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>
             </a>
-          </div>
-
-          <ul class="hero-meta">
-            <li><svg class="icon"><use href="#i-check"/></svg> 开源 · GPL-3.0</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> 纯本地运行</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> 无遥测</li>
-          </ul>
+          </nav>
         </div>
 
-        <!-- 瀑布流：4 列 SettingCard，卡片顺时针转 90° 竖排，整列逆时针倾斜 30° -->
         <div class="hero-stage" aria-hidden="true">
           <div class="tower">
             <div class="tcol" style="--shift: 0px">
@@ -200,7 +168,6 @@
       </div>
     </section>
 
-    <!-- ================= STATS ================= -->
     <section class="stats container reveal" aria-label="数据概览">
       <div class="stat"><strong>0</strong><span>遥测上传</span></div>
       <div class="stat"><strong>≤ 2s</strong><span>异常恢复</span></div>
@@ -208,10 +175,8 @@
       <div class="stat"><strong>GPL-3.0</strong><span>完全开源</span></div>
     </section>
 
-    <!-- ================= FEATURES ================= -->
     <section class="section container" id="features">
       <header class="sec-head reveal">
-        <span class="eyebrow">核心能力</span>
         <h2>它到底守护了什么</h2>
         <p>从应用层到预启动环境，四道防线层层兜底。</p>
       </header>
@@ -256,72 +221,26 @@
       </div>
     </section>
 
-    <!-- ================= PREVIEW ================= -->
     <section class="section container" id="preview">
       <div class="preview-wrap reveal">
         <div class="preview-copy">
-          <span class="eyebrow">界面预览</span>
           <h2>配置页，一眼看懂</h2>
           <p>所有守护策略集中在一个界面里：开关、快照、日志、更新，改完即生效，支持热重启不打断课堂。</p>
-          <ul class="check-list">
-            <li><svg class="icon"><use href="#i-check"/></svg> 守护状态实时可见</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> 快照版本与时间一目了然</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> 关键操作二次确认</li>
-          </ul>
           <a class="link-arrow" href="https://github.com/GYM-Latest/ClassIsland_Guardian" target="_blank" rel="noopener">
             在 GitHub 上查看 <svg class="icon"><use href="#i-chevron"/></svg>
           </a>
         </div>
-        <figure class="app-mock">
-          <div class="window-bar">
-            <span class="wb-dots"><i></i><i></i><i></i></span>
-            <span class="wb-title">ClassIsland Guardian · 设置</span>
-          </div>
-          <div class="mock-body">
-            <aside class="mock-side">
-              <span class="mock-item active">概览</span>
-              <span class="mock-item">守护</span>
-              <span class="mock-item">快照</span>
-              <span class="mock-item">更新</span>
-              <span class="mock-item">关于</span>
-            </aside>
-            <div class="mock-main">
-              <div class="mock-head">
-                <h3>守护设置</h3>
-                <span class="pill-ok">运行中</span>
-              </div>
-              <div class="mock-row">
-                <div><strong>进程守护</strong><small>异常退出时自动拉起</small></div>
-                <span class="toggle on"></span>
-              </div>
-              <div class="mock-row">
-                <div><strong>启动前自动快照</strong><small>回滚到最近可用状态</small></div>
-                <span class="toggle on"></span>
-              </div>
-              <div class="mock-row">
-                <div><strong>映像劫持对抗</strong><small>清理恶意 Debugger 项</small></div>
-                <span class="toggle on"></span>
-              </div>
-              <div class="mock-row">
-                <div><strong>启动时检查更新</strong><small>每小时静默检查一次</small></div>
-                <span class="toggle"></span>
-              </div>
-              <div class="mock-row">
-                <div><strong>全局快捷键</strong><small>随时唤出主窗口</small></div>
-                <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>G</kbd></span>
-              </div>
-            </div>
-          </div>
-          <figcaption>界面示意 · 实际界面以发布版本为准</figcaption>
+        <figure class="app-shot">
+          <img src="assets/img/ui-preview.png" alt="ClassIsland Guardian 应用设置界面" width="1280" height="820" />
+          <figcaption>实际界面截图 · QML 离屏渲染</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ================= HOW ================= -->
     <section class="section container" id="how">
       <header class="sec-head reveal">
-        <span class="eyebrow">工作原理</span>
         <h2>三步，兜住每一次意外</h2>
+        <p>监控、判定、恢复，异常处理全流程自动化。</p>
       </header>
       <ol class="steps">
         <li class="step reveal">
@@ -342,11 +261,9 @@
       </ol>
     </section>
 
-    <!-- ================= DOWNLOAD ================= -->
     <section class="section container" id="download">
       <div class="dl-card reveal">
         <div class="dl-main">
-          <span class="eyebrow">下载</span>
           <h2>把守护交给 Guardian</h2>
           <p>当前版本 <strong>v0.5.0（Mihari）</strong> 为预览版，稳定性经过测试，边缘场景仍可能存在问题。建议先在可控实体机 / 虚拟机上试用。</p>
           <div class="dl-actions">
@@ -372,10 +289,8 @@
       </div>
     </section>
 
-    <!-- ================= FAQ ================= -->
     <section class="section container" id="faq">
       <header class="sec-head reveal">
-        <span class="eyebrow">常见问题</span>
         <h2>上晚自习前，先看这几条</h2>
       </header>
       <div class="faq">
