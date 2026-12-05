@@ -1,15 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ClassIsland Guardian · 功能强大的 ClassIsland 守护工具</title>
   <meta name="description" content="ClassIsland Guardian 是一款适用于 Windows 的 ClassIsland 守护工具：进程异常自动拉起、快照回滚、映像劫持对抗、预启动修复。" />
-  <meta name="theme-color" content="#0a0e16" />
+  <meta name="theme-color" content="#1f1f1f" />
   <link rel="icon" type="image/svg+xml" href="assets/img/logo.svg" />
-  <meta property="og:title" content="ClassIsland Guardian" />
-  <meta property="og:description" content="功能强大的 ClassIsland 守护工具。" />
-  <meta property="og:type" content="website" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -18,32 +15,30 @@
   <!-- 图标精灵 -->
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.5v5.2c0 4.3-2.9 7.6-7 9.3-4.1-1.7-7-5-7-9.3V5.5L12 3z"/><path d="M9 12l2 2 4-4"/></symbol>
-    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/><path d="M9 12l2.2 2.2L14.5 11"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></symbol>
     <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></symbol>
     <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2"/></symbol>
     <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 9.5l3 2.5-3 2.5M12.5 15H17"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l8 4.2-8 4.2-8-4.2L12 3z"/><path d="M4 12.2l8 4.2 8-4.2"/><path d="M4 16.8l8 4.2 8-4.2"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3H5.5A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3z"/><path d="M14 3v4h4"/><path d="M9 13h6M9 17h4"/></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></symbol>
     <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19.5c-4.3 1.4-4.3-2.1-6-2.5m12 5v-3.4c0-1 .1-1.4-.5-2 2.3-.3 4.5-1.1 4.5-5a4 4 0 0 0-1.1-2.7 3.7 3.7 0 0 0-.1-2.7s-1-.3-3.2 1.2a11 11 0 0 0-5.8 0C6.8 4.9 5.8 5.2 5.8 5.2a3.7 3.7 0 0 0-.1 2.7A4 4 0 0 0 4.5 10.7c0 3.8 2.2 4.6 4.5 5-.4.4-.5.9-.5 1.6v3.4"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l8.5 15h-17L12 4z"/><path d="M12 10v4"/><path d="M12 17h.01"/></symbol>
     <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 8.5h18"/><path d="M6.5 6.3h.01M9 6.3h.01M11.5 6.3h.01"/></symbol>
-    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></symbol>
     <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 13.5h8"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M8 4l10 8-10 8"/></symbol>
   </svg>
 
   <header class="nav" id="nav">
     <div class="container nav-inner">
       <a class="brand" href="#top" aria-label="ClassIsland Guardian 首页">
-        <img class="brand-logo" src="assets/img/logo.svg" alt="" width="28" height="28" />
-        <span class="brand-name">ClassIsland <em>Guardian</em></span>
+        <img class="brand-logo" src="assets/img/logo.svg" alt="" width="26" height="26" />
+        <span class="brand-name">ClassIsland Guardian</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="#features">功能</a>
@@ -54,50 +49,44 @@
           <svg class="icon"><use href="#i-github"/></svg> GitHub
         </a>
       </nav>
-      <div class="nav-actions">
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换主题">
-          <svg class="icon icon-sun"><use href="#i-sun"/></svg>
-          <svg class="icon icon-moon"><use href="#i-moon"/></svg>
-        </button>
-        <a class="btn btn-small btn-primary" href="#download">立即下载</a>
-      </div>
+      <a class="nav-cta" href="#download">立即下载 <span class="nav-cta-arrow">→</span></a>
     </div>
   </header>
 
   <main id="main">
     <!-- ================= HERO ================= -->
     <section class="hero" id="top">
-      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">
-            <span class="dot"></span> v0.5.0 · Mihari 预览版
-          </span>
-          <h1>
-            ClassIsland<br />
-            <span class="grad">Guardian</span>
-          </h1>
-          <p class="lead">功能强大的 ClassIsland 守护工具。</p>
+          <span class="eyebrow">v0.5.0 · Mihari 预览版</span>
+          <h1>ClassIsland<br /><span class="hl">Guardian</span></h1>
+          <p class="lead">「功能强大的 ClassIsland 守护工具」</p>
           <p class="sub">
-            监控进程、快照回滚、对抗劫持、预启动修复——<br />
-            让 ClassIsland 在任何情况下都能稳定出现在该出现的地方。
+            监控进程、快照回滚、对抗劫持、预启动修复。<br />
+            让 ClassIsland 在任何情况下都能稳定复现。
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary btn-block" href="https://github.com/GYM-Latest/ClassIsland_Guardian/releases/latest" target="_blank" rel="noopener">
-              <span class="btn-ico"><svg class="icon"><use href="#i-download"/></svg></span>
-              <span class="btn-text"><strong>立即下载 v0.5.0</strong><small>预览版 · Windows 10/11 64 位</small></span>
-              <svg class="icon chev"><use href="#i-arrow"/></svg>
+            <a class="hbtn" href="https://github.com/GYM-Latest/ClassIsland_Guardian/releases/latest" target="_blank" rel="noopener">
+              <span class="hbtn-txt">
+                <strong>立即下载 v0.5.0</strong>
+                <small>预览版 · Windows 10/11 64 位</small>
+              </span>
+              <svg class="hbtn-arrow arrow-right" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>
             </a>
-            <a class="btn btn-ghost btn-block" href="https://github.com/GYM-Latest/ClassIsland_Guardian" target="_blank" rel="noopener">
-              <span class="btn-ico"><svg class="icon"><use href="#i-github"/></svg></span>
-              <span class="btn-text"><strong>GitHub 仓库</strong><small>源码 · 问题反馈 · 更新日志</small></span>
-              <svg class="icon chev"><use href="#i-arrow"/></svg>
+            <a class="hbtn" href="https://github.com/GYM-Latest/ClassIsland_Guardian" target="_blank" rel="noopener">
+              <span class="hbtn-txt">
+                <strong>GitHub 仓库</strong>
+                <small>源码 · 问题反馈 · 更新日志</small>
+              </span>
+              <svg class="hbtn-arrow arrow-up-right" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>
             </a>
-            <a class="btn btn-ghost btn-block btn-more" href="#features">
-              <span class="btn-ico"><svg class="icon"><use href="#i-book"/></svg></span>
-              <span class="btn-text"><strong>了解更多</strong><small>看看它到底守护了什么</small></span>
-              <svg class="icon chev"><use href="#i-chevron"/></svg>
+            <a class="hbtn" href="#features">
+              <span class="hbtn-txt">
+                <strong>了解更多</strong>
+                <small>看看它到底守护了什么</small>
+              </span>
+              <svg class="hbtn-arrow arrow-down" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg>
             </a>
           </div>
 
@@ -108,77 +97,101 @@
           </ul>
         </div>
 
-        <!-- 瀑布流：手稿里那堆 UI 组件 -->
-        <div class="hero-showcase" aria-hidden="true">
-          <div class="tilt">
-            <div class="masonry">
-              <div class="mcol">
-                <article class="mcard mcard-stat">
-                  <span class="mcard-label">常驻内存</span>
-                  <strong class="mcard-num">32.1<small>MB</small></strong>
-                  <div class="bars">
-                    <i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:61%"></i><i style="--h:49%"></i><i style="--h:57%"></i><i style="--h:43%"></i><i style="--h:66%"></i><i style="--h:54%"></i>
-                  </div>
-                </article>
-                <article class="mcard mcard-shield">
-                  <div class="mcard-row">
-                    <span class="mcard-ico"><svg class="icon"><use href="#i-shield"/></svg></span>
-                    <div><strong>关键进程保护</strong><small>critical_process = true</small></div>
-                  </div>
-                  <div class="pill-row">
-                    <span class="pill pill-ok"><svg class="icon"><use href="#i-check"/></svg> 已启用</span>
-                    <span class="pill">任务管理器确认</span>
-                  </div>
-                </article>
-                <article class="mcard mcard-activity">
-                  <span class="mcard-label">监控心跳</span>
-                  <svg class="spark" viewBox="0 0 220 64" preserveAspectRatio="none">
-                    <path class="spark-line" d="M0 44 L26 44 L34 22 L44 52 L54 36 L64 44 L92 44 L100 18 L110 56 L120 30 L130 44 L164 44 L172 24 L182 50 L192 38 L220 44"/>
-                  </svg>
-                  <span class="mcard-foot">2 秒内完成异常检测</span>
+        <!-- 瀑布流：4 列 SettingCard，卡片顺时针转 90° 竖排，整列逆时针倾斜 30° -->
+        <div class="hero-stage" aria-hidden="true">
+          <div class="tower">
+            <div class="tcol" style="--shift: 0px">
+              <div class="slot" style="--len: 296px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-file"/></svg></span>
+                  <span class="scard-txt"><strong>16-07-21.zip</strong><small>32.1 MB · 快照</small></span>
+                  <span class="scard-chip">恢复</span>
                 </article>
               </div>
-
-              <div class="mcol">
-                <article class="mcard mcard-avatar">
-                  <img src="assets/img/logo.svg" alt="" width="44" height="44" />
-                  <div><strong>Guardian 在线</strong><small>已守护 128 天</small></div>
-                </article>
-                <article class="mcard mcard-restart">
-                  <span class="mcard-ico big"><svg class="icon"><use href="#i-rotate"/></svg></span>
-                  <strong>重新启动保护</strong>
-                  <small>进程退出后自动拉起，无需人工干预</small>
-                  <span class="pill pill-ok">自动恢复中</span>
-                </article>
-                <article class="mcard mcard-hex">
-                  <span class="mcard-label">快照回滚</span>
-                  <div class="hex-row">
-                    <code>3 snapshots</code>
-                    <svg class="icon"><use href="#i-clock"/></svg>
-                  </div>
-                  <small>启动前自动快照 · 失败一键回滚</small>
+              <div class="slot" style="--len: 268px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-activity"/></svg></span>
+                  <span class="scard-txt"><strong>进程守护</strong><small>异常退出时自动拉起</small></span>
+                  <span class="toggle on"></span>
                 </article>
               </div>
+              <div class="slot" style="--len: 252px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-clock"/></svg></span>
+                  <span class="scard-txt"><strong>崩溃自动清理</strong><small>清理遗留目录</small></span>
+                  <span class="scard-chip">清理</span>
+                </article>
+              </div>
+            </div>
 
-              <div class="mcol">
-                <article class="mcard mcard-cpu">
-                  <div class="mcard-row">
-                    <span class="mcard-ico"><svg class="icon"><use href="#i-cpu"/></svg></span>
-                    <div><strong>资源占用</strong><small>CPU · 内存</small></div>
-                  </div>
-                  <div class="meter"><i style="--w:18%"></i><span>12%</span></div>
+            <div class="tcol" style="--shift: 54px">
+              <div class="slot" style="--len: 304px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-shield"/></svg></span>
+                  <span class="scard-txt"><strong>关键进程保护</strong><small>结束前需二次确认</small></span>
+                  <span class="toggle on"></span>
                 </article>
-                <article class="mcard mcard-update">
-                  <span class="mcard-ico"><svg class="icon"><use href="#i-spark"/></svg></span>
-                  <strong>启动时自检更新</strong>
-                  <small>每小时检查一次，静默完成</small>
+              </div>
+              <div class="slot" style="--len: 282px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-rotate"/></svg></span>
+                  <span class="scard-txt"><strong>启动前自动快照</strong><small>回滚到最近可用状态</small></span>
+                  <span class="toggle on"></span>
                 </article>
-                <article class="mcard mcard-keys">
-                  <span class="mcard-label">全局快捷键</span>
-                  <div class="keycaps">
-                    <kbd>Ctrl</kbd><span>+</span><kbd>Alt</kbd><span>+</span><kbd>G</kbd>
-                  </div>
-                  <small>随时唤出主窗口</small>
+              </div>
+              <div class="slot" style="--len: 246px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-keyboard"/></svg></span>
+                  <span class="scard-txt"><strong>全局快捷键</strong><small>Ctrl + Alt + G</small></span>
+                  <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>G</kbd></span>
+                </article>
+              </div>
+            </div>
+
+            <div class="tcol" style="--shift: 16px">
+              <div class="slot" style="--len: 288px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-rotate"/></svg></span>
+                  <span class="scard-txt"><strong>重新启动保护</strong><small>立即重启 ClassIsland</small></span>
+                  <span class="scard-chip accent">重启</span>
+                </article>
+              </div>
+              <div class="slot" style="--len: 300px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-layers"/></svg></span>
+                  <span class="scard-txt"><strong>映像劫持对抗</strong><small>清理 Debugger 劫持项</small></span>
+                  <span class="toggle on"></span>
+                </article>
+              </div>
+              <div class="slot" style="--len: 258px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-window"/></svg></span>
+                  <span class="scard-txt"><strong>逃逸式启动</strong><small>被拦截时尝试绕过</small></span>
+                  <span class="toggle"></span>
+                </article>
+              </div>
+            </div>
+
+            <div class="tcol" style="--shift: 78px">
+              <div class="slot" style="--len: 312px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-activity"/></svg></span>
+                  <span class="scard-txt"><strong>监控主动保护</strong><small>发现异常尝试救活</small></span>
+                  <span class="pill-ok">运行中</span>
+                </article>
+              </div>
+              <div class="slot" style="--len: 274px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-spark"/></svg></span>
+                  <span class="scard-txt"><strong>启动时检查更新</strong><small>每小时静默检查</small></span>
+                  <span class="toggle on"></span>
+                </article>
+              </div>
+              <div class="slot" style="--len: 262px">
+                <article class="scard">
+                  <span class="scard-ico"><svg class="icon"><use href="#i-terminal"/></svg></span>
+                  <span class="scard-txt"><strong>操作日志</strong><small>最近 128 条记录</small></span>
+                  <span class="scard-chip">查看</span>
                 </article>
               </div>
             </div>
@@ -198,7 +211,7 @@
     <!-- ================= FEATURES ================= -->
     <section class="section container" id="features">
       <header class="sec-head reveal">
-        <span class="eyebrow"><span class="dot"></span> 核心能力</span>
+        <span class="eyebrow">核心能力</span>
         <h2>它到底守护了什么</h2>
         <p>从应用层到预启动环境，四道防线层层兜底。</p>
       </header>
@@ -208,54 +221,37 @@
           <span class="feat-ico"><svg class="icon"><use href="#i-activity"/></svg></span>
           <h3>应用层守护</h3>
           <p>监控 <code>ClassIsland.Desktop.exe</code> 进程状态，异常退出时自动拉起，并清理遗留的崩溃目录。</p>
-          <ul class="feat-list">
-            <li>进程存活监控</li><li>崩溃后自动重启</li><li>多开实例查杀</li>
-          </ul>
+          <ul class="feat-list"><li>进程存活监控</li><li>崩溃后自动重启</li><li>多开实例查杀</li></ul>
         </article>
-
         <article class="feat reveal">
           <span class="feat-ico"><svg class="icon"><use href="#i-clock"/></svg></span>
           <h3>快照与回滚</h3>
           <p>启动前自动创建目录快照，检测到目录异常时回滚到上一个可用状态；也支持手动创建、列出与恢复。</p>
-          <ul class="feat-list">
-            <li>自动 + 手动快照</li><li>双副本冗余存储</li><li>一键回滚</li>
-          </ul>
+          <ul class="feat-list"><li>自动 + 手动快照</li><li>双副本冗余存储</li><li>一键回滚</li></ul>
         </article>
-
         <article class="feat reveal">
           <span class="feat-ico"><svg class="icon"><use href="#i-shield"/></svg></span>
           <h3>映像劫持对抗</h3>
           <p>启动前检测并清理针对 ClassIsland 的恶意 <code>Debugger</code> 劫持项，确保程序不被劫持或禁用。</p>
-          <ul class="feat-list">
-            <li>IFE O 劫持检测</li><li>自动清理</li><li>启动白名单</li>
-          </ul>
+          <ul class="feat-list"><li>IFE O 劫持检测</li><li>自动清理</li><li>启动白名单</li></ul>
         </article>
-
         <article class="feat reveal">
           <span class="feat-ico"><svg class="icon"><use href="#i-layers"/></svg></span>
           <h3>逃逸式启动</h3>
           <p>监测安全软件或权限软件对 ClassIsland 的拦截，尝试以系统 / UIAccess 身份绕过限制完成启动。</p>
-          <ul class="feat-list">
-            <li>拦截感知</li><li>降级 / 提权启动</li><li>启动失败回退</li>
-          </ul>
+          <ul class="feat-list"><li>拦截感知</li><li>降级 / 提权启动</li><li>启动失败回退</li></ul>
         </article>
-
         <article class="feat reveal">
           <span class="feat-ico"><svg class="icon"><use href="#i-window"/></svg></span>
           <h3>预启动修复</h3>
           <p>独立于 Windows 系统的预启动环境，在系统启动之前抢先运行，检测 Guardian 损坏时自动从快照修复。</p>
-          <ul class="feat-list">
-            <li>不依赖驱动</li><li>系统启动前执行</li><li>自检自修</li>
-          </ul>
+          <ul class="feat-list"><li>不依赖驱动</li><li>系统启动前执行</li><li>自检自修</li></ul>
         </article>
-
         <article class="feat reveal">
           <span class="feat-ico"><svg class="icon"><use href="#i-lock"/></svg></span>
           <h3>配置与保护策略</h3>
           <p>完善的命令行菜单配置保护策略，支持密码锁定，防止策略被随意篡改；托盘与全局快捷键随时唤出主窗口。</p>
-          <ul class="feat-list">
-            <li>命令行菜单</li><li>密码锁定</li><li>Ctrl + Alt + G 唤出</li>
-          </ul>
+          <ul class="feat-list"><li>命令行菜单</li><li>密码锁定</li><li>Ctrl + Alt + G 唤出</li></ul>
         </article>
       </div>
     </section>
@@ -264,7 +260,7 @@
     <section class="section container" id="preview">
       <div class="preview-wrap reveal">
         <div class="preview-copy">
-          <span class="eyebrow"><span class="dot"></span> 界面预览</span>
+          <span class="eyebrow">界面预览</span>
           <h2>配置页，一眼看懂</h2>
           <p>所有守护策略集中在一个界面里：开关、快照、日志、更新，改完即生效，支持热重启不打断课堂。</p>
           <ul class="check-list">
@@ -273,7 +269,7 @@
             <li><svg class="icon"><use href="#i-check"/></svg> 关键操作二次确认</li>
           </ul>
           <a class="link-arrow" href="https://github.com/GYM-Latest/ClassIsland_Guardian" target="_blank" rel="noopener">
-            在 GitHub 上查看 <svg class="icon"><use href="#i-arrow"/></svg>
+            在 GitHub 上查看 <svg class="icon"><use href="#i-chevron"/></svg>
           </a>
         </div>
         <figure class="app-mock">
@@ -292,27 +288,27 @@
             <div class="mock-main">
               <div class="mock-head">
                 <h3>守护设置</h3>
-                <span class="pill pill-ok"><svg class="icon"><use href="#i-check"/></svg> 运行中</span>
+                <span class="pill-ok">运行中</span>
               </div>
               <div class="mock-row">
                 <div><strong>进程守护</strong><small>异常退出时自动拉起</small></div>
-                <span class="switch on"></span>
+                <span class="toggle on"></span>
               </div>
               <div class="mock-row">
                 <div><strong>启动前自动快照</strong><small>回滚到最近可用状态</small></div>
-                <span class="switch on"></span>
+                <span class="toggle on"></span>
               </div>
               <div class="mock-row">
                 <div><strong>映像劫持对抗</strong><small>清理恶意 Debugger 项</small></div>
-                <span class="switch on"></span>
+                <span class="toggle on"></span>
               </div>
               <div class="mock-row">
                 <div><strong>启动时检查更新</strong><small>每小时静默检查一次</small></div>
-                <span class="switch"></span>
+                <span class="toggle"></span>
               </div>
               <div class="mock-row">
                 <div><strong>全局快捷键</strong><small>随时唤出主窗口</small></div>
-                <span class="mock-keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>G</kbd></span>
+                <span class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>G</kbd></span>
               </div>
             </div>
           </div>
@@ -324,7 +320,7 @@
     <!-- ================= HOW ================= -->
     <section class="section container" id="how">
       <header class="sec-head reveal">
-        <span class="eyebrow"><span class="dot"></span> 工作原理</span>
+        <span class="eyebrow">工作原理</span>
         <h2>三步，兜住每一次意外</h2>
       </header>
       <ol class="steps">
@@ -350,14 +346,14 @@
     <section class="section container" id="download">
       <div class="dl-card reveal">
         <div class="dl-main">
-          <span class="eyebrow"><span class="dot"></span> 下载</span>
+          <span class="eyebrow">下载</span>
           <h2>把守护交给 Guardian</h2>
           <p>当前版本 <strong>v0.5.0（Mihari）</strong> 为预览版，稳定性经过测试，边缘场景仍可能存在问题。建议先在可控实体机 / 虚拟机上试用。</p>
           <div class="dl-actions">
-            <a class="btn btn-primary" href="https://github.com/GYM-Latest/ClassIsland_Guardian/releases/latest" target="_blank" rel="noopener">
+            <a class="dl-btn" href="https://github.com/GYM-Latest/ClassIsland_Guardian/releases/latest" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-download"/></svg> 下载 v0.5.0 预览版
             </a>
-            <a class="btn btn-ghost" href="https://github.com/GYM-Latest/ClassIsland_Guardian" target="_blank" rel="noopener">
+            <a class="dl-btn ghost" href="https://github.com/GYM-Latest/ClassIsland_Guardian" target="_blank" rel="noopener">
               <svg class="icon"><use href="#i-github"/></svg> 查看源码
             </a>
           </div>
@@ -379,7 +375,7 @@
     <!-- ================= FAQ ================= -->
     <section class="section container" id="faq">
       <header class="sec-head reveal">
-        <span class="eyebrow"><span class="dot"></span> 常见问题</span>
+        <span class="eyebrow">常见问题</span>
         <h2>上晚自习前，先看这几条</h2>
       </header>
       <div class="faq">
@@ -410,7 +406,7 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="assets/img/logo.svg" alt="" width="32" height="32" />
+        <img src="assets/img/logo.svg" alt="" width="30" height="30" />
         <div>
           <strong>ClassIsland Guardian</strong>
           <p>念念不忘，必有回响。</p>
