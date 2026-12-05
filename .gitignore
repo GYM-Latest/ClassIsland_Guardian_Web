@@ -14,3 +14,6 @@ Thumbs.db
 
 # 预览截图
 *.preview.png
+
+# QML 渲染临时文件
+tools/qml-preview/_tmp_qml/

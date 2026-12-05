@@ -24,10 +24,13 @@ python -m http.server 8000
 │   ├── js/main.js
 │   └── img/
 │       ├── logo.svg
-│       └── ui-preview.png
+│       ├── ui-preview.png
+│       └── cards/            # 从真实 QML 页面裁出的 SettingCard 截图
 ├── tools/qml-preview/
-│   ├── render.py
-│   └── window.qml
+│   ├── render.py             # 渲染整页截图
+│   ├── window.qml            # 应用窗口外壳 + Loader
+│   ├── crop_cards.py         # 从真实页面裁出 SettingCard
+│   └── gen_hero.py           # 生成首屏瀑布流 HTML
 ├── docs/preview.png
 ├── LICENSE
 └── README.md
@@ -35,17 +38,18 @@ python -m http.server 8000
 
 ## 设计
 
-- 单一深色主题，配色贴近 ClassIsland 的 SettingCard（`#1b1b1b` 背景 / `#262626` 面板 / `#4cc2ff` 强调色）。
+- 单一深色主题，配色贴近 ClassIsland 的 SettingCard（`#1b1b1b` 背景 / `#2b2b2b` 卡片 / `#4cc2ff` 强调色）。
 - 无顶栏，页面直接从标题开始；导航链接放在页脚。
-- 首屏右侧瀑布流：每张 SettingCard 顺时针旋转 90° 变成竖向卡片，竖着排成一列；共 4 列，整组再逆时针倾斜 30°，溢出视口边缘。
-- 首屏入口是一个带外框的列表：三行共享左边框与分隔线，右侧是一条贯通整个面板的斜切边（切角宽度 = 面板高度 × `tan(30°)`，与瀑布流列方向平行），行越高越靠右；箭头为无尾线单角折线，贴着斜边排布。
-- 界面预览使用真实的 QML 离屏渲染截图，不是手绘示意图。
+- 首屏右侧瀑布流：把真实 QML 页面里的 SettingCard 逐张裁出来，每张顺时针旋转 90° 变成竖向长条，竖着排成 4 列，整组再逆时针倾斜 30°，并溢出视口边缘——一屏只能看到其中一部分。
+- 首屏入口是一个带外框的列表：三行共享左边框与分隔线，右侧是一条贯通整个面板的斜切边（切角宽度 = 面板高度 × `tan(30°)`，与瀑布流列方向平行），行越往下越靠右；箭头为无尾线单角折线，贴着斜边排布。
 - 仅适配桌面宽度（`body` 最小宽度 1280px），不做移动端布局。
 - 支持 `prefers-reduced-motion`；`?reveal-all` 用于截图时展开全部滚动动画元素。
 
-## 重新生成界面截图
+## 重新生成截图
 
-需要主仓库与 RinUI 运行环境：
+需要主仓库与 RinUI 运行环境（`E:\SXSJ Software\ClassIsland_Guardian`）。
+
+整页预览：
 
 ```bash
 python tools/qml-preview/render.py \
@@ -54,7 +58,21 @@ python tools/qml-preview/render.py \
   "file:///E:/SXSJ%20Software/ClassIsland_Guardian/src/ui"
 ```
 
-脚本用 `RinUIWindow` 加载窗口，`window.qml` 通过 `Loader` 加载主仓库真实页面，`StubBackend` 提供页面所需的 `backend` 上下文属性，最后 `grabWindow()` 导出 PNG。
+裁出 SettingCard（对每个页面执行一次，输出到临时目录）：
+
+```bash
+python tools/qml-preview/crop_cards.py \
+  "file:///E:/SXSJ%20Software/ClassIsland_Guardian/src/ui/pages/app_settings.qml" \
+  "%TEMP%/cards_app_settings" 520 1700
+```
+
+把选中的截图复制到 `assets/img/cards/` 后，重新生成首屏瀑布流：
+
+```bash
+python tools/qml-preview/gen_hero.py
+```
+
+`gen_hero.py` 会读取 `assets/img/cards/` 中每张图的真实尺寸，改写 `index.html` 里的首屏区块。
 
 ## 部署
 
