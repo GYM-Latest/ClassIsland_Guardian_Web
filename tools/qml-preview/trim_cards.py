@@ -5,9 +5,10 @@ from PySide6.QtGui import QImage, QColor
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CARDS_DIR = os.path.join(ROOT, "assets", "img", "cards")
-GAP = 36
+GAP = 72
 THRESHOLD = 140
-CORNER = 12
+CORNER = 24
+MERGE = 56
 
 
 def content_columns(img):
@@ -37,7 +38,7 @@ def groups_of(cols):
         groups.append((start, len(cols)))
     merged = []
     for g in groups:
-        if merged and g[0] - merged[-1][1] < 28:
+        if merged and g[0] - merged[-1][1] < MERGE:
             merged[-1] = (merged[-1][0], g[1])
         else:
             merged.append(g)
@@ -51,8 +52,8 @@ def trim(path):
     if not groups:
         return None
 
-    left_end = min(groups[0][1] + 8, w - CORNER)
-    right_start = max(groups[-1][0] - 8, left_end)
+    left_end = min(groups[0][1] + 16, w - CORNER)
+    right_start = max(groups[-1][0] - 16, left_end)
     blank_x = (left_end + right_start) // 2
     blank_x = min(max(blank_x, 0), w - 1)
 

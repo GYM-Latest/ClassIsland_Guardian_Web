@@ -17,14 +17,16 @@ Window {{
     visible: false
     flags: Qt.FramelessWindowHint
     color: "#1b1b1b"
-    width: {width}
-    height: {height}
+    width: {pw}
+    height: {ph}
 
     Component.onCompleted: visible = true
 
     Loader {{
-        width: parent.width
-        height: parent.height
+        width: {lw}
+        height: {lh}
+        scale: {scale}
+        transformOrigin: Item.TopLeft
         source: "{page}"
     }}
 }}
@@ -108,8 +110,9 @@ class StubBackend(QObject):
 
 page = sys.argv[1]
 out_dir = sys.argv[2]
-width = int(sys.argv[3]) if len(sys.argv) > 3 else 480
-height = int(sys.argv[4]) if len(sys.argv) > 4 else 1500
+logical_w = int(sys.argv[3]) if len(sys.argv) > 3 else 900
+logical_h = int(sys.argv[4]) if len(sys.argv) > 4 else 1900
+scale = int(sys.argv[5]) if len(sys.argv) > 5 else 2
 
 os.makedirs(out_dir, exist_ok=True)
 tmp_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_tmp_qml")
@@ -125,7 +128,16 @@ engine.rootContext().setContextProperty("backend", backend)
 
 qml_path = os.path.join(tmp_dir, "page.qml")
 with open(qml_path, "w", encoding="utf-8") as f:
-    f.write(PAGE_QML.format(width=width, height=height, page=page.replace("\\", "/")))
+    f.write(
+        PAGE_QML.format(
+            pw=logical_w * scale,
+            ph=logical_h * scale,
+            lw=logical_w,
+            lh=logical_h,
+            scale=scale,
+            page=page.replace("\\", "/"),
+        )
+    )
 
 component = QQmlComponent(engine, QUrl.fromLocalFile(qml_path))
 obj = component.create()
@@ -134,7 +146,7 @@ if obj is None:
     sys.exit(1)
 
 loop = QEventLoop()
-QTimer.singleShot(1200, loop.quit)
+QTimer.singleShot(1400, loop.quit)
 loop.exec()
 
 image = obj.grabWindow()
@@ -173,20 +185,29 @@ def is_card(c):
     )
 
 
+best_row = None
+best_count = 0
+for y in range(0, h, 4):
+    count = sum(1 for x in range(0, w, 4) if is_card(image.pixelColor(x, y)))
+    if count > best_count:
+        best_count = count
+        best_row = y
+
+if best_row is None or best_count < 20:
+    print("no card row")
+    sys.exit(1)
+
 left_guess = None
-for y in range(0, h, 5):
-    for x in range(0, w):
-        if is_card(image.pixelColor(x, y)):
-            left_guess = x
-            break
-    if left_guess is not None:
+for x in range(0, w):
+    if is_card(image.pixelColor(x, best_row)):
+        left_guess = x
         break
 
 if left_guess is None:
     print("no card found")
     sys.exit(1)
 
-probe_x = left_guess + 10
+probe_x = left_guess + 10 * scale
 flags = [is_card(image.pixelColor(probe_x, y)) for y in range(h)]
 
 bands = []
@@ -195,10 +216,10 @@ for y, flag in enumerate(flags):
     if flag and start is None:
         start = y
     elif not flag and start is not None:
-        if y - start >= 60:
+        if y - start >= 60 * scale:
             bands.append((start, y))
         start = None
-if start is not None and h - start >= 60:
+if start is not None and h - start >= 60 * scale:
     bands.append((start, h))
 
 print("bands:", [(a, b, b - a) for a, b in bands])
@@ -212,7 +233,7 @@ for top, bottom in bands:
                 right = max(right, x)
     if right < 0:
         continue
-    pad = 4
+    pad = 4 * scale
     box = (
         max(0, left - pad),
         max(0, top - pad),
