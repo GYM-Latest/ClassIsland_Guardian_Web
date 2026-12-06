@@ -166,93 +166,59 @@ code {
   line-height: 1.8;
 }
 
-.hero-panel {
-  --row-h: 88px;
-  --panel-h: calc(var(--row-h) * 3);
-  --cut: 152px;
-  position: relative;
-  width: 100%;
-  max-width: 540px;
-  height: var(--panel-h);
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   margin-top: auto;
-  background: #262626;
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%);
-  box-shadow:
-    inset 1px 0 0 var(--line),
-    inset 0 1px 0 var(--line),
-    inset 0 -1px 0 var(--line);
 }
 
-.hero-panel::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: calc(var(--cut) / 2 - 1px);
-  width: 1px;
-  height: calc(var(--panel-h) / 0.866);
-  background: var(--line);
-  transform: translateY(-50%) rotate(-30deg);
-}
-
-.hero-row {
+.hbtn {
+  --h: 64px;
+  --cut: 36.9px;
   position: relative;
   display: flex;
   align-items: center;
-  height: var(--row-h);
-  padding: 0 26px;
-  border-top: 1px solid var(--line);
+  width: 620px;
+  height: var(--h);
+  padding: 0 58px 0 22px;
+  background: #262626;
+  color: var(--text);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% 100%, 0 100%);
   transition: background 0.15s var(--ease);
 }
 
-.hero-row:first-child {
-  border-top: none;
+.hbtn:nth-child(2) {
+  translate: 42.7px 0;
 }
 
-.hero-row:hover {
+.hbtn:nth-child(3) {
+  translate: 85.4px 0;
+}
+
+.hbtn:hover {
   background: #2e2e2e;
 }
 
-.row-txt {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
-
-.row-txt strong {
-  font-size: 1rem;
+.hbtn strong {
+  font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
 }
 
-.row-txt small {
-  color: var(--faint);
-  font-size: 0.78rem;
-}
-
-.row-arrow {
+.hbtn-arrow {
   position: absolute;
-  top: 36%;
+  right: calc(var(--cut) / 2 + 16px);
+  top: 50%;
   width: 11px;
   height: 18px;
+  margin-top: -9px;
   fill: none;
   stroke: var(--faint);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke 0.15s var(--ease), translate 0.15s var(--ease);
-}
-
-.hero-row:nth-child(1) .row-arrow {
-  right: calc(var(--cut) * 0.833 + 30px);
-}
-
-.hero-row:nth-child(2) .row-arrow {
-  right: calc(var(--cut) * 0.5 + 30px);
-}
-
-.hero-row:nth-child(3) .row-arrow {
-  right: calc(var(--cut) * 0.167 + 30px);
+  transition: stroke 0.15s var(--ease);
 }
 
 .arrow-up-right {
@@ -263,7 +229,7 @@ code {
   rotate: 90deg;
 }
 
-.hero-row:hover .row-arrow {
+.hbtn:hover .hbtn-arrow {
   stroke: var(--accent);
 }
 
@@ -275,12 +241,12 @@ code {
 
 .tower {
   position: absolute;
-  top: 46%;
-  left: 67%;
+  top: 50%;
+  left: 82%;
   display: flex;
   align-items: center;
   gap: 16px;
-  transform: translate(-50%, -50%) rotate(var(--tilt)) scale(1.28);
+  transform: translate(-50%, -50%) rotate(var(--tilt)) scale(1.22);
   transform-origin: center center;
 }
 
