@@ -4,30 +4,31 @@ import sys
 from PySide6.QtGui import QImage
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CARDS_DIR = os.path.join(ROOT, "assets", "img", "cards")
 
 
 def dims(name):
-    img = QImage(os.path.join(ROOT, "assets", "img", "cards", name))
+    img = QImage(os.path.join(CARDS_DIR, name))
     return img.width(), img.height()
 
 
-COLUMNS = [
-    ["a01", "a02", "a03", "a04"],
-    ["p01", "p02", "p03", "p04"],
-    ["a05", "a06", "a07", "p05"],
-    ["p06", "p07", "p08", "p09"],
-]
+names = sorted(n for n in os.listdir(CARDS_DIR) if n.endswith(".png"))
+uniform = []
+for name in names:
+    w, h = dims(name)
+    if h == 75:
+        uniform.append((name, w, h))
 
-SHIFTS = ["0px", "54px", "16px", "78px"]
+columns = [uniform[0:5], uniform[5:10], uniform[10:14], uniform[14:18]]
+shifts = ["0px", "70px", "-40px", "110px"]
 
 tower = ['          <div class="tower">']
-for index, column in enumerate(COLUMNS):
-    tower.append('            <div class="tcol" style="--shift: %s">' % SHIFTS[index])
-    for name in column:
-        w, h = dims(name + ".png")
+for index, column in enumerate(columns):
+    tower.append('            <div class="tcol" style="--shift: %s">' % shifts[index])
+    for name, w, h in column:
         tower.append(
             '              <div class="slot" style="--w: %dpx; --h: %dpx">'
-            '<img class="scard" src="assets/img/cards/%s.png" width="%d" height="%d" alt="" />'
+            '<img class="scard" src="assets/img/cards/%s" width="%d" height="%d" alt="" />'
             "</div>" % (w, h, name, w, h)
         )
     tower.append("            </div>")
@@ -86,4 +87,4 @@ html = html[:start] + hero + html[end:]
 with open(path, "w", encoding="utf-8", newline="\n") as f:
     f.write(html)
 
-print("hero written, tower cards:", sum(len(c) for c in COLUMNS))
+print("columns:", [len(c) for c in columns])
