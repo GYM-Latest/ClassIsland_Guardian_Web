@@ -37,6 +37,26 @@ python -m http.server 8000
 └── README.md
 ```
 
+## 部署
+
+### GitHub Pages
+
+仓库自带 .github/workflows/pages.yml：推送到 master 后自动构建，只发布 index.html 和 ssets/（约 480 KB），其它目录（	ools/、docs/）不会上线。
+
+1. 推送仓库：
+   `ash
+   git remote add origin https://github.com/GYM-Latest/ClassIsland_Guardian_Web.git
+   git push -u origin master
+   `
+2. 仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**；
+3. 等第一次 workflow 跑完，站点地址为 https://<用户名>.github.io/ClassIsland_Guardian_Web/。
+
+页面里的资源全部是相对路径，直接放在 Pages 的项目子路径下也能正常加载（已在 /ClassIsland_Guardian_Web/ 子路径下验证）。
+
+### 热铁盒
+
+把 dist/（或 ClassIsland_Guardian_Web.zip）上传即可，保持 index.html 在根、ssets/ 目录结构不变。
+
 ## 设计
 
 - 单一深色主题，配色贴近 ClassIsland 的 SettingCard（`#1b1b1b` 背景 / `#2b2b2b` 卡片 / `#4cc2ff` 强调色）。
