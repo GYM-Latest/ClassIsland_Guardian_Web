@@ -128,7 +128,7 @@ code {
 
 .hero-copy {
   position: absolute;
-  left: 0;
+  left: 48px;
   top: 84px;
   z-index: 2;
 }
@@ -176,7 +176,8 @@ code {
   position: relative;
   display: flex;
   align-items: center;
-  width: clamp(430px, 42vw, 820px);
+  --w: clamp(430px, 42vw, 820px);
+  width: var(--w);
   height: var(--h);
   padding: 0 58px 0 22px;
   background: #262626;
@@ -186,11 +187,11 @@ code {
 }
 
 .hbtn:nth-child(2) {
-  translate: 42.7px 0;
+  width: calc(var(--w) + 42.7px);
 }
 
 .hbtn:nth-child(3) {
-  translate: 85.4px 0;
+  width: calc(var(--w) + 85.4px);
 }
 
 .hbtn:first-child {

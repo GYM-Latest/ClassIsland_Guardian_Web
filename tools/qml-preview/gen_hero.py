@@ -39,10 +39,6 @@ hero = """    <section class="hero" id="top">
       <div class="hero-copy">
         <h1>ClassIsland <span class="hl">Guardian</span></h1>
         <p class="lead">「功能强大的 ClassIsland 守护工具」</p>
-        <p class="sub">
-          监控进程、快照回滚、对抗劫持、预启动修复。<br />
-          让 ClassIsland 在任何情况下都能稳定复现。
-        </p>
       </div>
 
       <div class="hero-actions" aria-label="站点入口">
