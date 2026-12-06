@@ -1,3 +1,5 @@
+> 本仓库完全使用 Vibecoding 编写，未经人工彻底审查，请谅解。
+
 # ClassIsland Guardian · 官网
 
 [ClassIsland Guardian](https://github.com/GYM-Latest/ClassIsland_Guardian) 的项目主页，静态站点，零依赖、零构建，面向桌面浏览器。
