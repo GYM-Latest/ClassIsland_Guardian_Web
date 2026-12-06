@@ -8,13 +8,13 @@ FluentWindow {
     width: 1280
     height: 820
     title: "ClassIsland Guardian"
-    color: "#202020"
+    color: "#1b1b1b"
 
     navigationView.visible: false
 
     Loader {
         width: parent.width
         height: parent.height
-        source: cigBase + "/pages/app_settings.qml"
+        source: cigBase + pagePath
     }
 }

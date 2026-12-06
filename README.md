@@ -29,6 +29,7 @@ python -m http.server 8000
 ├── tools/qml-preview/
 │   ├── render.py             # 渲染整页截图
 │   ├── window.qml            # 应用窗口外壳 + Loader
+│   ├── render.py             # 渲染真实页面截图
 │   ├── crop_cards.py         # 从真实页面裁出 SettingCard
 │   └── gen_hero.py           # 生成首屏瀑布流 HTML
 ├── docs/preview.png

@@ -79,12 +79,14 @@ qml_path = sys.argv[1]
 out_path = sys.argv[2]
 cig_base = sys.argv[3] if len(sys.argv) > 3 else ""
 page_index = int(sys.argv[4]) if len(sys.argv) > 4 else 0
+page_path = sys.argv[5] if len(sys.argv) > 5 else "/pages/app_settings.qml"
 
 app = QApplication(sys.argv[:1])
 win = RinUIWindow(shared_engine=False)
 backend = StubBackend()
 win.engine.rootContext().setContextProperty("backend", backend)
 win.engine.rootContext().setContextProperty("cigBase", cig_base)
+win.engine.rootContext().setContextProperty("pagePath", page_path)
 win.load(qml_path)
 target = win.windows[0] if win.windows else win.root_window
 print("target:", type(target).__name__, flush=True)
